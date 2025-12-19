@@ -1,0 +1,80 @@
+﻿@model InvoiceDocument
+@using Newtonsoft.Json
+@{
+    var data = JsonConvert.DeserializeObject<dynamic>(Model.InvoiceJson);
+}
+
+<h2>Invoice Extraction Result</h2>
+
+<hr />
+
+<table border="1" cellpadding="8">
+    <tr>
+        <td><b>Invoice Number</b></td>
+        <td>@Model.InvoiceNumber</td>
+    </tr>
+    <tr>
+        <td><b>Invoice Date</b></td>
+        <td>@Model.InvoiceDate?.ToString("dd-MMM-yyyy")</td>
+    </tr>
+    <tr>
+        <td><b>Confidence</b></td>
+        <td>@Model.ConfidenceScore %</td>
+    </tr>
+    <tr>
+        <td><b>Status</b></td>
+        <td>@Model.ReviewStatus</td>
+    </tr>
+    <tr>
+        <td><b>Fields Requested</b></td>
+        <td>@Model.RequiredFields</td>
+    </tr>
+</table>
+
+<br />
+
+<h3>Extracted Data (Dynamic)</h3>
+
+<table border="1" cellpadding="8">
+    @foreach (var prop in data)
+    {
+        <tr>
+            <td><b>@prop.Name</b></td>
+            <td>
+                @if (prop.Value is Newtonsoft.Json.Linq.JArray)
+                {
+                    <ul>
+                        @foreach (var item in prop.Value)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    @prop.Value
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<br />
+
+@if (Model.ReviewStatus == "PendingHumanReview")
+{
+    <div style="color:red;">
+        ⚠ This invoice requires human review.
+        <br />
+        <a href="/Review/Index">Go to Review Dashboard</a>
+    </div>
+}
+else
+{
+    <div style="color:green;">
+        ✔ Invoice auto-approved
+    </div>
+}
+
+<br />
+<a href="/Invoice/SelectFields">Extract Another Invoice</a>

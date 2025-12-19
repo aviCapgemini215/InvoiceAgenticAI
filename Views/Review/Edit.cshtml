@@ -1,0 +1,26 @@
+﻿@model InvoiceDocument
+
+<h2>Human Review & Correction</h2>
+
+<form method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <label><b>Editable Invoice JSON</b></label>
+    <textarea name="invoiceJson"
+              rows="22"
+              style="width:100%; font-family:monospace;">
+@Model.InvoiceJson
+    </textarea>
+
+    <br /><br />
+
+    <button type="submit">✔ Approve & Save</button>
+    <a href="/Review/Index">Cancel</a>
+</form>
+
+<hr />
+
+<p>
+    <b>Current Status:</b>
+    <span style="color:red;">@Model.ReviewStatus</span>
+</p>
