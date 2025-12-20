@@ -160,7 +160,6 @@ namespace InvoiceAgenticAI.Controllers
 
             //var confidence = _confidence.Calculate(invoice, fields);
             //var status = _review.Decide(confidence);
-
             var doc = new InvoiceDocument
             {
                 InvoiceNumber = Convert.ToString(fieldSelectionVm.invoice_number),
@@ -173,8 +172,6 @@ namespace InvoiceAgenticAI.Controllers
 
             _db.InvoiceDocuments.Add(doc);
             await _db.SaveChangesAsync();
-
-            // 🔴 Redirect to Result page with ID
             return RedirectToAction("Result", new { id = doc.Id });
         }
 
