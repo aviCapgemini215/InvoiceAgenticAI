@@ -1,0 +1,69 @@
+﻿@model List<InvoiceDocument>
+
+<h2>Invoice Dashboard</h2>
+
+<div style="margin-bottom:15px;">
+    <a href="/Invoice/SelectFields">➕ Upload New Invoice</a>
+    |
+    <a href="/Review/Index">🧑‍⚖️ Human Review Queue</a>
+</div>
+
+<table border="1" cellpadding="8" width="100%">
+    <thead style="background:#f3f3f3;">
+        <tr>
+            <th>ID</th>
+            <th>Invoice No</th>
+            <th>Invoice Date</th>
+            <th>Confidence</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    No invoices found
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.InvoiceNumber</td>
+                    <td>@item.InvoiceDate?.ToString("dd-MMM-yyyy")</td>
+                    <td>
+                        @item.ConfidenceScore %
+                    </td>
+                    <td>
+                        @if (item.ReviewStatus == "PendingHumanReview")
+                        {
+                            <span style="color:red;font-weight:bold;">
+                                Needs Review
+                            </span>
+                        }
+                        else
+                        {
+                            <span style="color:green;font-weight:bold;">
+                                Approved
+                            </span>
+                        }
+                    </td>
+                    <td>
+                        <a href="/Invoice/Result/@item.Id">View</a>
+                        |
+                        @if (item.ReviewStatus == "PendingHumanReview")
+                        {
+                            <a href="/Review/Edit/@item.Id">Review</a>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

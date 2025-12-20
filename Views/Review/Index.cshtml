@@ -1,0 +1,33 @@
+﻿@model List<InvoiceDocument>
+
+<h2>Human Review Queue</h2>
+
+<table border="1" cellpadding="8" width="100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Invoice No</th>
+            <th>Date</th>
+            <th>Confidence</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.InvoiceNumber</td>
+                <td>@item.InvoiceDate?.ToString("dd-MMM-yyyy")</td>
+                <td style="color:red">@item.ConfidenceScore %</td>
+                <td>
+                    <a href="/Review/Edit/@item.Id">Review & Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+<a href="/Invoice/Index">⬅ Back to Invoice Dashboard</a>
