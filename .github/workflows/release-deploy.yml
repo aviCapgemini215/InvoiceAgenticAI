@@ -1,4 +1,7 @@
-name: Dev to Release Merge
+name: Dev to Release Deploy
+
+permissions:
+  contents: write
 
 on:
   push:
@@ -6,24 +9,19 @@ on:
       - development
 
 jobs:
-  merge:
+  merge_deploy:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+    - uses: actions/checkout@v4
       with:
         fetch-depth: 0
-        token: ${{ secrets.AGENTICAI }}
-
-    - name: Configure Git Auth
-      run: |
-        git remote set-url origin https://x-access-token:${{ secrets.AGENTICAI }}@github.com/aviCapgemini215/InvoiceAgenticAI.git
+        token: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Merge dev → release
       run: |
-        git config user.name "avinash"
-        git config user.email "avinash@users.noreply.github.com"
+        git config user.name "github-actions"
+        git config user.email "github-actions@github.com"
 
         git checkout release || git checkout -b release
         git merge development --no-ff
