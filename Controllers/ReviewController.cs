@@ -13,7 +13,6 @@ namespace InvoiceAgenticAI.Controllers
             _db = db;
         }
 
-        // LIST ONLY INVOICES THAT NEED HUMAN REVIEW
         public IActionResult Index()
         {
             var data = _db.InvoiceDocuments
