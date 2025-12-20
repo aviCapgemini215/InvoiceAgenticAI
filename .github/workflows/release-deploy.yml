@@ -1,4 +1,7 @@
-name: Merge Dev to Release & Deploy
+name: Dev to Release Deploy
+
+permissions:
+  contents: write
 
 on:
   push:
@@ -6,24 +9,16 @@ on:
       - development
 
 jobs:
-  merge_build_deploy:
+  merge_deploy:
     runs-on: ubuntu-latest
 
     steps:
-    # 1. Checkout code
-    - name: Checkout repository
-      uses: actions/checkout@v4
+    - uses: actions/checkout@v4
       with:
         fetch-depth: 0
+        token: ${{ secrets.GITHUB_TOKEN }}
 
-    # 2. Setup .NET
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '8.0.x'
-
-    # 3. Merge development → release
-    - name: Merge development into release
+    - name: Merge dev → release
       run: |
         git config user.name "github-actions"
         git config user.email "github-actions@github.com"
@@ -31,20 +26,3 @@ jobs:
         git checkout release || git checkout -b release
         git merge development --no-ff
         git push origin release
-
-    # 4. Restore dependencies
-    - name: Restore
-      run: dotnet restore
-
-    # 5. Build
-    - name: Build
-      run: dotnet build --configuration Release --no-restore
-
-    # 6. Publish
-    - name: Publish
-      run: dotnet publish -c Release -o publish
-
-    # 7. Deploy (example: IIS / VM / Server)
-    - name: Deploy
-      run: |
-        echo "Deploying application..."
