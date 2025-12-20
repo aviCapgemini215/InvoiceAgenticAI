@@ -74,11 +74,6 @@ namespace InvoiceAgenticAI.Controllers
         //        .Trim());
         //}
 
-
-
-       
-
-
         //public IActionResult Test()
         //{
         //    var pdfPath = Path.Combine(
